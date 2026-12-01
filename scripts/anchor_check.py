@@ -1,11 +1,11 @@
 import json,sys,base64
-sys.path.insert(0,'.')
+import os; HERE=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,HERE)
 from winpaths157 import Path
 import UnityPy
 from object_model155 import Model
 from semantic154 import select_variant
 root=Path(sys.argv[1]);DATA='Deep Dish Dungeon_Data/'
-pack=json.load(open('semantic-data/recipes154.json',encoding='utf-8'))
+pack=json.load(open(os.path.join(HERE,'semantic-data','recipes154.json'),encoding='utf-8'))
 for rel,variants in pack['assets'].items():
   raw=(root/rel).read_bytes();env=UnityPy.load(raw)
   score,v=select_variant(env,variants)

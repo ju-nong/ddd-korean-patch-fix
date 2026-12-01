@@ -2,7 +2,14 @@
 
 `DeepDishDungeon_KoreanPatch_v1.4.17.exe` 가 게임 업데이트(Steam build 26732908) 이후 설치에 실패하던 문제를 고친 기록과 재적용 스크립트.
 
-이 저장소에는 패처 exe, 번역 데이터, 게임 파일이 **들어있지 않다**. 패처 exe 는 따로 갖고 있어야 한다.
+## 원본 패처
+
+- 파일: [`original/DeepDishDungeon_KoreanPatch_v1.4.17.exe`](original/DeepDishDungeon_KoreanPatch_v1.4.17.exe) (수정하지 않은 원본)
+- 출처: https://blog.naver.com/songsin47/224442075327
+- SHA-256: `9fcccf710f98a54d6719118d17f46b66dcbc5b8d2c4ae2de63e107176dab7e11`
+
+한글패치와 번역의 저작권은 원 제작자에게 있다. 이 저장소는 개인 보관용이며, 패치 배포는 위 출처를 이용한다.
+게임 파일은 들어있지 않다.
 
 ## 증상
 
@@ -35,7 +42,7 @@
 
 1. 패처 exe 안의 Python 런타임을 폴더로 추출 (exe 를 실행하지 않고 내장 zip 엔트리만 꺼냄)
    ```powershell
-   python scripts/extract_runtime.py "D:\SteamLibrary\steamapps\common\Deep Dish Dungeon\DeepDishDungeon_KoreanPatch_v1.4.17.exe" .\rt
+   python scripts/extract_runtime.py original\DeepDishDungeon_KoreanPatch_v1.4.17.exe .\rt
    ```
 2. 수정 적용
    ```powershell

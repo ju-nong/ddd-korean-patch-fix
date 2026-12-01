@@ -1,0 +1,12 @@
+--- a/input_engine156.py
++++ b/input_engine156.py
+@@ -129,6 +129,9 @@
+     for pid,a,b in pending:
+      hits=model.index.get(a,[])
+      if len(hits)!=1:hits=model.loose.get(b,[])
++     if len(hits)!=1:
++      # Object moved to another parent in a game update: match class+script+name+GameObject name+ordinal.
++      hits=[h for k,hs in model.loose.items() if len(k)==5 and k[0]==b[0] and k[1]==b[1] and k[2]==b[2] and k[4]==b[4] and k[3][-1:]==b[3][-1:] for h in hs]
+      if len(hits)!=1:raise ValueError('current object transformation cannot locate unique target: recipe object '+str(pid)+'; matches='+str(len(hits))+'; identity='+str(b))
+      mapping[pid]=hits[0]
+     return mapping

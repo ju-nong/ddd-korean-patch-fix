@@ -1,0 +1,18 @@
+--- a/semantic154.py
++++ b/semantic154.py
+@@ -46,8 +46,13 @@
+    if kind=='s':
+     if at+4>len(raw):raise ValueError('serialized string length field is truncated at '+str(at))
+     z=struct.unpack_from('<I',raw,at)[0];end=at+4+z
+-    if z>16777216 or end>len(raw):raise ValueError('serialized string cannot be read at '+str(at)+'; length='+str(z))
+-    raw[at+4:end].decode('utf8');at=(end+3)&~3
++    try:
++     if z>16777216 or end>len(raw):raise ValueError('serialized string cannot be read at '+str(at)+'; length='+str(z))
++     raw[at+4:end].decode('utf8');at=(end+3)&~3
++    except (ValueError,UnicodeDecodeError):
++     # Recipe tokenizer mistook binary bytes (e.g. a PPtr) for a short string; keep its fixed width.
++     if not op['keep']:raise
++     at+=n
+    else:at+=n
+    if at>len(raw):raise ValueError('serialized field extends beyond object at '+str(at))
+   out.extend(raw[start:at] if op['keep'] else un64(op['write']))
